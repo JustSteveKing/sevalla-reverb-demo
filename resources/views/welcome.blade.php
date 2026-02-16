@@ -273,5 +273,12 @@
         @if (Route::has('login'))
             <div class="h-14.5 hidden lg:block"></div>
         @endif
+
+        <script>
+            window.Echo.channel('test-channel')
+                .listen('TestBroadcast', (event) => {
+                    console.log('Received broadcast:', event.message);
+                });
+        </script>
     </body>
 </html>
